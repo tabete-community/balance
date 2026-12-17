@@ -55,6 +55,16 @@ def preprocess_data(df: pd.DataFrame) -> pd.DataFrame:
     )
     return df
 
+# some common settings functions
+def set_common_markers(fig: Figure) -> None:
+    fig.update_traces(
+        marker={"size": 10},
+        selector={"type": "scatter", "mode": "markers"},
+    )
+
+def set_common_bargap(fig: Figure) -> None:
+    fig.update_layout(bargap=0.03)
+
 def balance_figure(df: pd.DataFrame) -> Figure:
     """Create a balance figure from the SEB data."""
     fig = df.plot(
@@ -88,10 +98,7 @@ def balance_figure(df: pd.DataFrame) -> Figure:
         name="90-dagars glidande medelvärde",
         line={"color": "red", "width": 1},
     )
-    fig.update_traces(
-        marker={"size": 10},
-        selector={"type": "scatter", "mode": "markers"},
-    )
+    set_common_markers(fig)
     return fig
 
 def transactions_figure(df: pd.DataFrame) -> Figure:
@@ -104,10 +111,7 @@ def transactions_figure(df: pd.DataFrame) -> Figure:
         subtitle=f"{min(df['Bokförd'])} - {max(df['Bokförd'])}",
         color="Text",
     )
-    fig.update_traces(
-        marker={"size": 10},
-        selector={"type": "scatter", "mode": "markers"},
-    )
+    set_common_markers(fig)
     monthly_transactions = (
         df.set_index("Bokförd")["Insättningar/uttag"].resample("MS").sum()
     )
@@ -134,7 +138,7 @@ def transactions_figure(df: pd.DataFrame) -> Figure:
         xperiod="M1",
         xperiodalignment="middle",
     )
-    fig.update_layout(bargap=0.03)
+    set_common_bargap(fig)
     return fig
 
 def expense_data(df: pd.DataFrame) -> pd.DataFrame:
@@ -163,10 +167,7 @@ def expense_figure(df: pd.DataFrame) -> Figure:
         subtitle=f"{min(df['Bokförd'])} - {max(df['Bokförd'])}",
         color="Text",
     )
-    fig.update_traces(
-        marker={"size": 10},
-        selector={"type": "scatter", "mode": "markers"},
-    )
+    set_common_markers(fig)
     monthly_expenses = (
         df.set_index("Bokförd")["Insättningar/uttag"].resample("MS").sum()
     )
@@ -193,7 +194,7 @@ def expense_figure(df: pd.DataFrame) -> Figure:
         xperiod="M1",
         xperiodalignment="middle",
     )
-    fig.update_layout(bargap=0.03)
+    set_common_bargap(fig)
     return fig
 
 
