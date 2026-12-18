@@ -30,7 +30,7 @@ Insättningar/uttag
 The `Bokförd` and `Valutadatum` columns must use ISO date format
 (`YYYY-MM-DD`).
 
-## Installation
+## Installation path
 
 Clone the repository and install the project environment:
 
@@ -40,7 +40,7 @@ cd balance
 uv sync
 ```
 
-## Usage
+### Usage
 
 Set the path to your SEB CSV export:
 
@@ -53,6 +53,18 @@ Run the application:
 ```bash
 uv run balance
 ```
+
+### Run without installing
+
+You can run the latest version directly from GitHub with `uvx` without cloning
+the repository or installing the project:
+
+```bash
+SEB_DATA_FILE="/path/to/seb-transactions.csv" \
+  uvx --from git+https://github.com/tabete-community/balance.git balance
+```
+
+Replace the example path with the path to your SEB CSV export.
 
 This opens three Plotly figures:
 
